@@ -99,7 +99,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="font-extrabold text-sm sm:text-base tracking-tight text-white truncate">Hilega-Milega <span class="text-blue-400">PRO</span></span>
-            <span id="topRegimePill" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold pill-sell">REGIME: WEAK (-2)</span>
+            <span id="topRegimePill" class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold pill-sell">EOD REGIME: WEAK (-2)</span>
             <span id="topLiveStatusPill" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-900 text-slate-300 border border-slate-700">
               <span id="topLiveDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
               <span id="topLiveText">EOD Plan: Mon 19-Oct</span>
@@ -180,8 +180,8 @@
         <div class="app-card p-3.5 sm:p-4 bg-gradient-to-r from-slate-900 via-slate-900 to-rose-950/40 border-l-4 border-l-rose-500 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase pill-sell">Market Stance: Lean Short / Defensive</span>
-              <span class="text-xs font-semibold text-slate-300">NIFTY 50: <strong class="mono text-white">23,146.15</strong> (Pivot <strong class="mono text-blue-300">23,070</strong> | PDH <strong class="mono text-emerald-300">23,150</strong> | PDL <strong class="mono text-rose-300">22,914</strong>)</span>
+              <span id="marketStanceText" class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase pill-sell">EOD Plan Stance</span>
+              <span class="text-xs font-semibold text-slate-300">NIFTY 50 latest quote: <strong id="topNiftySpot" class="mono text-white">Waiting for quote…</strong> <span class="text-slate-400">(EOD plan levels: PP <strong id="topNiftyPP" class="mono text-blue-300">—</strong> | PDH <strong id="topNiftyPDH" class="mono text-emerald-300">—</strong> | PDL <strong id="topNiftyPDL" class="mono text-rose-300">—</strong>)</span></span>
             </div>
             <p class="text-xs text-slate-300">
               <strong>How to use this page:</strong> Pick a top setup below &rarr; check its <strong>6-Gate Live Verdict</strong> (waits for 9:30 AM candle close, blocks gap-past-T1 traps) &rarr; execute with the pre-calculated Share Quantity &amp; Stop Loss.
@@ -322,7 +322,7 @@
                     <th class="py-2.5 px-2">Symbol &amp; Sector</th>
                     <th class="py-2.5 px-2 text-center">Action</th>
                     <th class="py-2.5 px-2 text-right">Expert</th>
-                    <th class="py-2.5 px-2 text-right">Trigger / SL</th>
+                    <th class="py-2.5 px-2 text-right">EOD Plan Trigger / SL</th>
                     <th class="py-2.5 px-2 text-right">T1 / T2</th>
                     <th class="py-2.5 px-2 text-right">Qty &amp; Risk</th>
                     <th class="py-2.5 px-2">Confluence Pillars</th>
@@ -389,7 +389,7 @@
                   <th class="py-2.5 px-2 text-center">Action</th>
                   <th class="py-2.5 px-2 text-right">Score / Prob</th>
                   <th class="py-2.5 px-2">Setup &amp; HM (D/W)</th>
-                  <th class="py-2.5 px-2 text-right">Trigger / SL / Risk%</th>
+                  <th class="py-2.5 px-2 text-right">EOD Plan Trigger / SL / Risk%</th>
                   <th class="py-2.5 px-2 text-right">T1 / T2 / T3</th>
                   <th class="py-2.5 px-2 text-right">Pivot PP &amp; CPR</th>
                   <th class="py-2.5 px-2 text-right">DEL% / Vol</th>
@@ -448,7 +448,7 @@
                   <th class="py-2.5 px-2 text-center">Action</th>
                   <th class="py-2.5 px-2 text-right">Score / Grade</th>
                   <th class="py-2.5 px-2">Setup &amp; Weekly BO</th>
-                  <th class="py-2.5 px-2 text-right">Entry / SL / Risk%</th>
+                  <th class="py-2.5 px-2 text-right">EOD Plan Entry / SL / Risk%</th>
                   <th class="py-2.5 px-2 text-right">T1 / T2 / T3</th>
                   <th class="py-2.5 px-2 text-center">HM (D/W)</th>
                   <th class="py-2.5 px-2 text-right">DEL% (7D)</th>
@@ -475,11 +475,11 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-400">Benchmark Decision Map</span>
-              <h3 class="text-sm sm:text-base font-extrabold text-white">🗺️ NIFTY 50 Key Levels &amp; Live Zone Simulator</h3>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">🗺️ NIFTY 50 EOD Plan Levels &amp; Spot Simulator</h3>
             </div>
             <div class="flex items-center gap-2 text-xs">
-              <label for="niftySimInput" class="text-slate-400 font-medium">Test NIFTY Spot:</label>
-              <input id="niftySimInput" type="number" step="10" value="23146.15" class="mono w-28 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1 text-xs font-bold text-white" />
+              <label for="niftySimInput" class="text-slate-400 font-medium">Test spot vs EOD levels:</label>
+              <input id="niftySimInput" type="number" step="10" class="mono w-28 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1 text-xs font-bold text-white" />
               <span id="niftyZonePill" class="px-2.5 py-1 rounded-lg font-bold text-xs pill-neutral">Inside PDH–PDL Range</span>
             </div>
           </div>
@@ -836,12 +836,29 @@
       bySymbol: {},
       industryMap: {},
       superRows: [],
+      liveSnapshot: null,
       charts: {}
     };
 
     function fmtNum(v, d = 2) {
       if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
       return Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+    function getLiveQuote(sym) {
+      const snapshot = STATE.liveSnapshot;
+      if (!snapshot) return null;
+      const key = String(sym || '').trim().toUpperCase();
+      const stockQuote = snapshot.quotes?.[key];
+      if (stockQuote && Number(stockQuote.ltp) > 0) return stockQuote;
+      const indexKey = key === 'BANK NIFTY' ? 'NIFTY BANK' : key;
+      const indexQuote = snapshot.indices?.[indexKey];
+      return indexQuote && Number(indexQuote.ltp) > 0 ? indexQuote : null;
+    }
+    function liveQuoteHtml(sym) {
+      if (!STATE.liveSnapshot) return '';
+      const quote = getLiveQuote(sym);
+      if (!quote) return '<div class="text-[10px] text-amber-300">Latest quote unavailable</div>';
+      return `<div class="text-[10px] font-semibold text-emerald-300">Latest quote ₹${fmtNum(quote.ltp)}</div>`;
     }
     function fmtInt(v) {
       if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -1112,6 +1129,7 @@
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">${r.Grade || ''}</span>
                 </div>
                 <div class="text-[11px] text-slate-400 mt-0.5 truncate max-w-[230px]">${r.Company} · <span class="text-slate-300 font-medium">${r.Industry}</span></div>
+                ${liveQuoteHtml(r.Symbol)}
               </div>
               <div class="text-right shrink-0">
                 <div class="mono text-base font-extrabold ${scoreVal >= 80 ? 'text-emerald-400' : scoreVal >= 70 ? 'text-blue-400' : 'text-amber-300'}">${scoreVal.toFixed(1)}</div>
@@ -1122,7 +1140,7 @@
             <!-- Clear Action Callout Strip -->
             <div class="px-3 py-2 rounded-xl border ${actionBannerCls} flex items-center justify-between gap-2">
               <div class="text-xs font-extrabold tracking-tight">
-                ${isLong ? '▲' : '▼'} ${actionVerb} <span class="mono text-sm underline decoration-dotted">₹${fmtNum(r.Entry)}</span>
+                EOD PLAN · ${isLong ? '▲' : '▼'} ${actionVerb} <span class="mono text-sm underline decoration-dotted">₹${fmtNum(r.Entry)}</span>
               </div>
               <span class="text-[10px] font-semibold opacity-90">${timeNote}</span>
             </div>
@@ -1130,7 +1148,7 @@
             <!-- 4-Column Price & Target Grid -->
             <div class="grid grid-cols-4 gap-1.5 text-center">
               <div class="p-2 rounded-xl bg-slate-950 border border-slate-800/90">
-                <div class="text-[9px] font-bold uppercase text-slate-400">${isSwing ? 'Close' : 'Pivot PP'}</div>
+                <div class="text-[9px] font-bold uppercase text-slate-400">${isSwing ? 'EOD Close' : 'EOD Pivot PP'}</div>
                 <div class="mono text-xs font-bold text-slate-200 mt-0.5">₹${fmtNum(isSwing ? r.Close : r['Pivot PP'])}</div>
               </div>
               <div class="p-2 rounded-xl bg-rose-950/30 border border-rose-500/30">
@@ -1217,6 +1235,13 @@
       const sel = document.getElementById('gateSymbolSelect');
       if (sel) sel.value = row.Symbol;
       applyGatePreset(row, preset);
+      const liveQuote = getLiveQuote(row.Symbol);
+      if (liveQuote && STATE.liveSnapshot?.marketPhase === 'regular-hours') {
+        if (liveQuote.open > 0) document.getElementById('inpSimOpen').value = Number(liveQuote.open).toFixed(2);
+        if (liveQuote.ltp > 0) document.getElementById('inpSimLtp').value = Number(liveQuote.ltp).toFixed(2);
+        if (STATE.liveSnapshot.timeBucket) document.getElementById('inpSimTime').value = STATE.liveSnapshot.timeBucket;
+        evaluateGatekeeper();
+      }
       renderSuperSection();
     }
 
@@ -1286,7 +1311,7 @@
             <button type="button" id="gateOpenXrayBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">🔍 360° X-Ray</button>
           </div>
         </div>
-        <div class="text-xs text-slate-300">${row.Setup} · Prev Close <strong class="mono text-white">₹${fmtNum(prevClose)}</strong> · PDH <strong class="mono text-emerald-300">₹${fmtNum(row.PDH)}</strong> · PDL <strong class="mono text-rose-300">₹${fmtNum(row.PDL)}</strong></div>
+        <div class="text-xs text-slate-300">${liveQuoteHtml(row.Symbol)}${row.Setup} · EOD Prev Close <strong class="mono text-white">₹${fmtNum(prevClose)}</strong> · EOD PDH <strong class="mono text-emerald-300">₹${fmtNum(row.PDH)}</strong> · EOD PDL <strong class="mono text-rose-300">₹${fmtNum(row.PDL)}</strong></div>
       `;
       const xBtn = document.getElementById('gateOpenXrayBtn');
       if (xBtn) xBtn.onclick = () => openXrayModal(row.Symbol);
@@ -1457,7 +1482,7 @@
           return `
             <tr class="hover:bg-slate-900/80 cursor-pointer" data-rowgate="${r.Symbol}">
               <td class="py-2.5 px-2 mono font-bold text-slate-400">${r.expertRank}</td>
-              <td class="py-2.5 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Industry}</div></td>
+              <td class="py-2.5 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Industry}</div>${liveQuoteHtml(r.Symbol)}</td>
               <td class="py-2.5 px-2 text-center">${badgeHtml(r.Side)}</td>
               <td class="py-2.5 px-2 text-right mono font-extrabold text-blue-400">${r.expertScore.toFixed(1)}</td>
               <td class="py-2.5 px-2 text-right mono"><div>₹${fmtNum(r.Entry)}</div><div class="text-rose-400 text-[11px]">SL ₹${fmtNum(r.SL)}</div></td>
@@ -1516,7 +1541,7 @@
           return `
             <tr class="hover:bg-slate-900/70">
               <td class="py-2.5 px-2 mono font-bold text-slate-400">${r.Rank}</td>
-              <td class="py-2.5 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Industry}</div></td>
+              <td class="py-2.5 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Industry}</div>${liveQuoteHtml(r.Symbol)}</td>
               <td class="py-2.5 px-2 text-center">${badgeHtml(r.Side)}</td>
               <td class="py-2.5 px-2 text-right mono"><div class="font-bold text-white">${fmtNum(r.Score, 1)} (${r.Grade})</div><div class="text-[10px] text-slate-400">Prob ${fmtNum(r['Win Prob %'], 1)}%</div></td>
               <td class="py-2.5 px-2"><div class="text-slate-200 font-medium">${r.Setup}</div><div class="text-[10px] text-slate-400">D: ${r['HM Daily']} | W: ${r['HM Weekly']}</div></td>
@@ -1571,7 +1596,7 @@
           return `
             <tr class="hover:bg-slate-900/70">
               <td class="py-2.5 px-2 mono font-bold text-slate-400">${r.Rank}</td>
-              <td class="py-2.5 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Industry}</div></td>
+              <td class="py-2.5 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Industry}</div>${liveQuoteHtml(r.Symbol)}</td>
               <td class="py-2.5 px-2 text-center">${badgeHtml(r.Side)}</td>
               <td class="py-2.5 px-2 text-right mono"><div class="font-bold text-white">${fmtNum(r.Score, 1)} (${r.Grade})</div><div class="text-[10px] text-slate-400">Prob ${fmtNum(r['Win Prob %'], 1)}%</div></td>
               <td class="py-2.5 px-2 max-w-xs"><div class="text-slate-200 font-medium">${r.Setup}</div><div class="text-[10px] text-blue-300">${r['Weekly BO'] || ''}</div></td>
@@ -1596,20 +1621,40 @@
     // =========================================================================
     function renderMarketSection() {
       const meta = STATE.sheets.DashboardMeta || {};
-      document.getElementById('topRegimePill').textContent = `REGIME: ${meta.regimeLabel || 'WEAK'} (${meta.regimeScore >= 0 ? '+' : ''}${meta.regimeScore ?? -2})`;
-
-      document.getElementById('marketKpiGrid').innerHTML = (meta.kpis || []).map(k => `
-        <div class="app-card p-3.5">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${k.label}</div>
-          <div class="mono text-lg sm:text-xl font-extrabold text-white mt-1">${k.value}</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">${k.sub}</div>
-        </div>
-      `).join('');
-
       const nf = meta.niftyMap || {};
+      document.getElementById('topRegimePill').textContent = `EOD REGIME: ${meta.regimeLabel || 'WEAK'} (${meta.regimeScore >= 0 ? '+' : ''}${meta.regimeScore ?? -2})`;
+      document.getElementById('marketStanceText').textContent = `EOD Plan Stance: ${meta.regimeStance || meta.regimeLabel || 'Unavailable'}`;
+      const niftyQuote = getLiveQuote('NIFTY 50');
+      const topNiftySpot = document.getElementById('topNiftySpot');
+      if (topNiftySpot) {
+        topNiftySpot.textContent = niftyQuote ? `₹${fmtNum(niftyQuote.ltp)}` : 'Quote unavailable';
+      }
+      document.getElementById('topNiftyPP').textContent = fmtNum(nf.PP, 0);
+      document.getElementById('topNiftyPDH').textContent = fmtNum(nf.PDH, 0);
+      document.getElementById('topNiftyPDL').textContent = fmtNum(nf.PDL, 0);
+      const niftySimInput = document.getElementById('niftySimInput');
+      if (niftySimInput && !niftySimInput.value && nf.Close) {
+        niftySimInput.value = Number(nf.Close).toFixed(2);
+      }
+
+      document.getElementById('marketKpiGrid').innerHTML = (meta.kpis || []).map(k => {
+        const isNifty50 = String(k.label).toUpperCase().includes('NIFTY 50');
+        const value = isNifty50 && niftyQuote ? `₹${fmtNum(niftyQuote.ltp)}` : k.value;
+        const sub = isNifty50 && niftyQuote
+          ? `Latest quote · ${STATE.liveSnapshot.timestamp}`
+          : `EOD plan data · ${k.sub || ''}`;
+        return `
+          <div class="app-card p-3.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${k.label}</div>
+            <div class="mono text-lg sm:text-xl font-extrabold text-white mt-1">${value}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${sub}</div>
+          </div>
+        `;
+      }).join('');
+
       const nfLevels = [
         ['S2', nf.S2], ['S1', nf.S1], ['PDL', nf.PDL], ['CPR BC', nf.BC],
-        ['Pivot PP', nf.PP], ['CPR TC', nf.TC], ['Close', nf.Close],
+        ['Pivot PP', nf.PP], ['CPR TC', nf.TC], ['EOD Close', nf.Close],
         ['PDH', nf.PDH], ['R1', nf.R1], ['R2', nf.R2], ['ATR (14)', nf.ATR]
       ];
       document.getElementById('niftyLadderGrid').innerHTML = nfLevels.map(([k, v]) => `
@@ -1618,31 +1663,37 @@
           <div class="mono text-xs sm:text-sm font-extrabold text-white mt-0.5">${fmtNum(v, 1)}</div>
         </div>
       `).join('');
-      document.getElementById('niftyReadBox').textContent = nf.read || '';
+      const planDate = String(meta.subtitle || '').match(/Data as of\s+([^|]+)/i)?.[1]?.trim();
+      document.getElementById('niftyReadBox').textContent =
+        `${nf.read || ''} EOD plan levels${planDate ? ` are from ${planDate}` : ''}; they are not recalculated from the latest quote.`;
 
       // Sectors Cards
       const qf = document.getElementById('sectorQuadFilter').value;
       const idxList = (STATE.sheets['Index & Sector'] || []).filter(r => qf === 'ALL' || r.Quadrant === qf);
-      document.getElementById('sectorCardsGrid').innerHTML = idxList.map(r => `
-        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="font-extrabold text-white text-sm">${r.Name}</div>
-              <div class="text-[10px] text-slate-400 uppercase">${r.Type} · Close <strong class="mono text-slate-200">${fmtNum(r.Close)}</strong></div>
+      document.getElementById('sectorCardsGrid').innerHTML = idxList.map(r => {
+        const quote = getLiveQuote(r.Name);
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-white text-sm">${r.Name}</div>
+                <div class="text-[10px] text-slate-400 uppercase">${r.Type} · EOD Close <strong class="mono text-slate-200">${fmtNum(r.Close)}</strong></div>
+                ${quote ? liveQuoteHtml(r.Name) : ''}
+              </div>
+              <div class="text-right space-y-1">
+                <div>${badgeHtml(r.Quadrant)}</div>
+                <div>${badgeHtml(r['Tomorrow Bias'])}</div>
+              </div>
             </div>
-            <div class="text-right space-y-1">
-              <div>${badgeHtml(r.Quadrant)}</div>
-              <div>${badgeHtml(r['Tomorrow Bias'])}</div>
+            <div class="grid grid-cols-3 gap-1.5 text-center mono text-[11px] bg-slate-950 p-2 rounded-xl border border-slate-800">
+              <div><span class="text-slate-400 block text-[9px]">1D / 5D</span>${colorNum(r['Ret 1D %'], 1)} / ${colorNum(r['Ret 5D %'], 1)}</div>
+              <div><span class="text-slate-400 block text-[9px]">20D Ret</span>${colorNum(r['Ret 20D %'], 1)}</div>
+              <div><span class="text-slate-400 block text-[9px]">PDL / PDH</span>${fmtNum(r.PDL, 0)}–${fmtNum(r.PDH, 0)}</div>
             </div>
+            <div class="text-xs font-semibold text-blue-300">${r['Trade Idea']}</div>
           </div>
-          <div class="grid grid-cols-3 gap-1.5 text-center mono text-[11px] bg-slate-950 p-2 rounded-xl border border-slate-800">
-            <div><span class="text-slate-400 block text-[9px]">1D / 5D</span>${colorNum(r['Ret 1D %'], 1)} / ${colorNum(r['Ret 5D %'], 1)}</div>
-            <div><span class="text-slate-400 block text-[9px]">20D Ret</span>${colorNum(r['Ret 20D %'], 1)}</div>
-            <div><span class="text-slate-400 block text-[9px]">PDL / PDH</span>${fmtNum(r.PDL, 0)}–${fmtNum(r.PDH, 0)}</div>
-          </div>
-          <div class="text-xs font-semibold text-blue-300">${r['Trade Idea']}</div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       // Industry Heat
       const indList = STATE.sheets['Industry Heat'] || [];
@@ -1760,7 +1811,7 @@
             <th class="py-2.5 px-2 text-right">7D Avg %</th>
             <th class="py-2.5 px-2 text-right">Trend (pp)</th>
             <th class="py-2.5 px-2 text-center">Grade</th>
-            <th class="py-2.5 px-2 text-right">Close &amp; 1D %</th>
+            <th class="py-2.5 px-2 text-right">EOD Close &amp; 1D %</th>
             <th class="py-2.5 px-2 text-center">HM (D / W)</th>
             <th class="py-2.5 px-2">Smart-Money Action Tag</th>
             <th class="py-2.5 px-2 text-center">X-Ray</th>
@@ -1789,7 +1840,7 @@
 
           return `
             <tr class="hover:bg-slate-900/70">
-              <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div></td>
+              <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div>${liveQuoteHtml(r.Symbol)}</td>
               <td class="py-2 px-2 text-slate-300">${r.Industry || '—'}</td>
               <td class="py-2 px-2 text-right mono font-bold text-white">${fmtNum(r['DEL %'], 1)}%</td>
               <td class="py-2 px-2 text-right mono text-slate-400">${fmtNum(r['DEL 7D Avg %'], 1)}%</td>
@@ -1807,7 +1858,7 @@
           <tr>
             <th class="py-2.5 px-2">Symbol &amp; Company</th>
             <th class="py-2.5 px-2">Breakout Type</th>
-            <th class="py-2.5 px-2 text-right">Daily Close</th>
+            <th class="py-2.5 px-2 text-right">EOD Daily Close</th>
             <th class="py-2.5 px-2 text-right">Prev Week High / Low</th>
             <th class="py-2.5 px-2 text-right">Break Distance %</th>
             <th class="py-2.5 px-2 text-right">DEL % &amp; Trend</th>
@@ -1823,7 +1874,7 @@
         });
         tbody.innerHTML = rows.map(r => `
           <tr class="hover:bg-slate-900/70">
-            <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div></td>
+            <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div>${liveQuoteHtml(r.Symbol)}</td>
             <td class="py-2 px-2">${badgeHtml(r['Breakout Type'])}</td>
             <td class="py-2 px-2 text-right mono font-bold text-white">₹${fmtNum(r['Daily Close'])}</td>
             <td class="py-2 px-2 text-right mono">H: ₹${fmtNum(r['Prev Week High'])} / L: ₹${fmtNum(r['Prev Week Low'])}</td>
@@ -1838,9 +1889,9 @@
             <th class="py-2.5 px-2">TF</th>
             <th class="py-2.5 px-2">Symbol &amp; Company</th>
             <th class="py-2.5 px-2 text-center">Signal</th>
-            <th class="py-2.5 px-2 text-right">Close</th>
+            <th class="py-2.5 px-2 text-right">EOD Close</th>
             <th class="py-2.5 px-2 text-right">Mother High / Low</th>
-            <th class="py-2.5 px-2 text-right">Entry / SL / Risk%</th>
+            <th class="py-2.5 px-2 text-right">EOD Plan Entry / SL / Risk%</th>
             <th class="py-2.5 px-2">5EMA Tag</th>
             <th class="py-2.5 px-2 text-center">Grade</th>
             <th class="py-2.5 px-2 text-center">X-Ray</th>
@@ -1855,7 +1906,7 @@
         tbody.innerHTML = rows.map(r => `
           <tr class="hover:bg-slate-900/70">
             <td class="py-2 px-2 font-bold text-blue-300">${r.TF}</td>
-            <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div></td>
+            <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div>${liveQuoteHtml(r.Symbol)}</td>
             <td class="py-2 px-2 text-center">${badgeHtml(r.Signal)}</td>
             <td class="py-2 px-2 text-right mono text-white">₹${fmtNum(r.Close)}</td>
             <td class="py-2 px-2 text-right mono">MH: ₹${fmtNum(r['Mother High'])} / ML: ₹${fmtNum(r['Mother Low'])}</td>
@@ -1887,7 +1938,7 @@
             <th class="py-2.5 px-2 text-center">HM Weekly</th>
             <th class="py-2.5 px-2 text-center">HM Daily</th>
             <th class="py-2.5 px-2 text-center">Bias (Net)</th>
-            <th class="py-2.5 px-2 text-right">Close &amp; 1D/5D %</th>
+            <th class="py-2.5 px-2 text-right">EOD Close &amp; 1D/5D %</th>
             <th class="py-2.5 px-2 text-right">ADX / RS</th>
             <th class="py-2.5 px-2 text-right">DEL %</th>
             <th class="py-2.5 px-2 text-center">X-Ray</th>
@@ -1902,7 +1953,7 @@
         });
         tbody.innerHTML = rows.map(r => `
           <tr class="hover:bg-slate-900/70">
-            <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div></td>
+            <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div>${liveQuoteHtml(r.Symbol)}</td>
             <td class="py-2 px-2 text-slate-300">${r.Industry || '—'}</td>
             <td class="py-2 px-2 text-center">${badgeHtml(r['HM Weekly'])}</td>
             <td class="py-2 px-2 text-center">${badgeHtml(r['HM Daily'])}</td>
@@ -1922,7 +1973,7 @@
             <th class="py-2.5 px-2">TF &amp; Streak</th>
             <th class="py-2.5 px-2">Symbol &amp; Company</th>
             <th class="py-2.5 px-2 text-center">Action</th>
-            <th class="py-2.5 px-2 text-right">Entry / SL / Risk%</th>
+            <th class="py-2.5 px-2 text-right">EOD Plan Entry / SL / Risk%</th>
             <th class="py-2.5 px-2 text-right">T1 / T2</th>
             <th class="py-2.5 px-2 text-right">RSI9 / EMA3 / WMA21</th>
             <th class="py-2.5 px-2 text-center">Grade</th>
@@ -1938,7 +1989,7 @@
         tbody.innerHTML = rows.map(r => `
           <tr class="hover:bg-slate-900/70">
             <td class="py-2 px-2 font-bold text-blue-300">${r.TF} (${r.Streak}b)</td>
-            <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div></td>
+            <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div>${liveQuoteHtml(r.Symbol)}</td>
             <td class="py-2 px-2 text-center">${badgeHtml(r.Direction)}</td>
             <td class="py-2 px-2 text-right mono">Ent: <strong>₹${fmtNum(r.Entry)}</strong><br><span class="text-rose-400">SL: ₹${fmtNum(r.SL)} (${fmtNum(r['Risk %'], 1)}%)</span></td>
             <td class="py-2 px-2 text-right mono text-emerald-400">T1: ₹${fmtNum(r['T1 (1R)'])}<br>T2: ₹${fmtNum(r['T2 (2R)'])}</td>
@@ -1968,7 +2019,7 @@
         });
         tbody.innerHTML = rows.map(r => `
           <tr class="hover:bg-slate-900/70">
-            <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div></td>
+            <td class="py-2 px-2"><div class="font-bold text-white">${r.Symbol}</div><div class="text-[11px] text-slate-400">${r.Company}</div>${liveQuoteHtml(r.Symbol)}</td>
             <td class="py-2 px-2 text-center">${badgeHtml(r.Side)}</td>
             <td class="py-2 px-2 text-right mono text-slate-300">${r['Signal Days (n)']}</td>
             <td class="py-2 px-2 text-right mono font-bold text-white">${fmtNum(r['5D Win %'], 1)}% <span class="text-slate-500 font-normal">(${fmtNum(r['5D Baseline %'], 1)}%)</span></td>
@@ -2020,10 +2071,12 @@
       const blocks = [];
       const m = p.mtf || {};
       const d = p.delivery || {};
+      const latestQuote = getLiveQuote(k);
 
       blocks.push(`
-        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 p-3.5 rounded-2xl bg-slate-900 border border-slate-800">
-          <div><div class="text-[10px] text-slate-400">Close Price</div><div class="mono text-sm font-extrabold text-white">₹${fmtNum(m.Close || d.Close || p.intraday?.['Prev Close'])}</div></div>
+        <div class="grid grid-cols-2 sm:grid-cols-7 gap-2.5 p-3.5 rounded-2xl bg-slate-900 border border-slate-800">
+          <div><div class="text-[10px] text-slate-400">Latest quote</div><div class="mono text-sm font-extrabold text-emerald-300">${latestQuote ? `₹${fmtNum(latestQuote.ltp)}` : 'Unavailable'}</div></div>
+          <div><div class="text-[10px] text-slate-400">EOD Close</div><div class="mono text-sm font-extrabold text-white">₹${fmtNum(m.Close || d.Close || p.intraday?.['Prev Close'])}</div></div>
           <div><div class="text-[10px] text-slate-400">HM Daily / Weekly</div><div class="mt-0.5">${badgeHtml(m['HM Daily'] || d['HM Daily'])} / ${badgeHtml(m['HM Weekly'] || d['HM Weekly'])}</div></div>
           <div><div class="text-[10px] text-slate-400">1D / 5D Return</div><div class="mono mt-0.5">${colorNum(m['Ret 1D %'] ?? d['Ret 1D %'])} / ${colorNum(m['Ret 5D %'])}</div></div>
           <div><div class="text-[10px] text-slate-400">RS Rank &amp; ADX</div><div class="mono text-slate-200 mt-0.5">RS ${fmtNum(m['RS Rank'], 0)} · ADX ${fmtNum(m.ADX, 0)}</div></div>
@@ -2156,31 +2209,40 @@
     // =========================================================================
     function applyLiveSnapshotToUI(snap, label = 'Live NSE') {
       if (!snap || !snap.quotes) return;
+      STATE.liveSnapshot = snap;
       const quotes = snap.quotes || {};
-      const nf = snap.nifty50 || {};
-      if (nf.ltp) {
-        const nfInp = document.getElementById('niftySimInput');
-        if (nfInp) nfInp.value = Number(nf.ltp).toFixed(2);
-      }
+      const inRegularHours = snap.marketPhase ? snap.marketPhase === 'regular-hours' : true;
       const sym = STATE.selectedGateSymbol;
       const q = quotes[sym];
-      if (q) {
+      if (q && inRegularHours) {
         if (q.open > 0) document.getElementById('inpSimOpen').value = Number(q.open).toFixed(2);
         if (q.ltp > 0) document.getElementById('inpSimLtp').value = Number(q.ltp).toFixed(2);
         if (snap.timeBucket) document.getElementById('inpSimTime').value = snap.timeBucket;
         evaluateGatekeeper();
       }
+      renderAllViews();
       const dot = document.getElementById('topLiveDot');
       const txt = document.getElementById('topLiveText');
       if (dot && txt) {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
-        txt.textContent = `${label} (${snap.hhmm || 'LIVE'})`;
+        dot.className = inRegularHours
+          ? 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse'
+          : 'w-1.5 h-1.5 rounded-full bg-amber-400';
+        txt.textContent = inRegularHours
+          ? `${label} (${snap.hhmm || 'LIVE'} IST)`
+          : `${label} · latest available (${snap.timestamp || 'outside NSE hours'})`;
       }
     }
 
     async function pollLiveQuotes(silent = false) {
       if (window.__STREAMLIT_LIVE_SNAPSHOT__ && window.__STREAMLIT_LIVE_SNAPSHOT__.quotes) {
-        applyLiveSnapshotToUI(window.__STREAMLIT_LIVE_SNAPSHOT__, 'Cloud Live');
+        const snapshot = window.__STREAMLIT_LIVE_SNAPSHOT__;
+        if (snapshot.status === 'offline') {
+          STATE.liveSnapshot = snapshot;
+          renderAllViews();
+          if (!silent) showToast(`⚠️ Live quote feed unavailable: ${snapshot.error || 'No provider returned data.'}`);
+          return;
+        }
+        applyLiveSnapshotToUI(snapshot, snapshot.stockSource || 'NSE Quotes');
         return;
       }
       try {
@@ -2231,6 +2293,18 @@
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       hydrateData(RAW_HM_DATA);
+      const dataMeta = (RAW_HM_DATA && RAW_HM_DATA.DashboardMeta) ? RAW_HM_DATA.DashboardMeta : null;
+      const topLiveText = document.getElementById('topLiveText');
+      const topLiveDot = document.getElementById('topLiveDot');
+      if (dataMeta && dataMeta.subtitle && topLiveText) {
+        const subtitle = dataMeta.subtitle;
+        const planMatch = subtitle.match(/Plan for session:\s*([^|]+)/i);
+        topLiveText.textContent = planMatch
+          ? `EOD Plan: ${planMatch[1].trim()}`
+          : `Embedded EOD data`;
+        topLiveText.title = subtitle;
+        if (topLiveDot) topLiveDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+      }
       selectGateSymbol('CUMMINSIND', 'ideal');
       renderAllViews();
 
@@ -2312,10 +2386,10 @@
 
       // Market & Sector Controls
       document.getElementById('niftySimInput').addEventListener('input', (e) => {
-        const v = Number(e.target.value || 23146.15);
         const nf = (STATE.sheets.DashboardMeta || {}).niftyMap || {};
+        const v = Number(e.target.value || nf.Close || 0);
         const pill = document.getElementById('niftyZonePill');
-        if (!pill || !nf.PDH) return;
+        if (!pill || !nf.PDH || !v) return;
         if (v > nf.R1) { pill.className = 'px-2.5 py-1 rounded-lg font-bold text-xs pill-buy'; pill.textContent = `Breakout > R1 (${fmtNum(nf.R1, 0)}) → Target R2 ${fmtNum(nf.R2, 0)}`; }
         else if (v > nf.PDH) { pill.className = 'px-2.5 py-1 rounded-lg font-bold text-xs pill-buy'; pill.textContent = `Bullish > PDH (${fmtNum(nf.PDH, 0)}) → Target R1 ${fmtNum(nf.R1, 0)}`; }
         else if (v < nf.S1) { pill.className = 'px-2.5 py-1 rounded-lg font-bold text-xs pill-sell'; pill.textContent = `Breakdown < S1 (${fmtNum(nf.S1, 0)}) → Target S2 ${fmtNum(nf.S2, 0)}`; }
